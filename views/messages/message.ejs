@@ -1,0 +1,13 @@
+<div class="message-card">
+  <style>
+  .message-card{
+    background-color: #b3b3b3;
+  }
+  </style>
+  <p>from: <%= message.user %></p>
+  <p>message: <%= message.text %></p>
+  <p>sent: <%= dateFormatter(message.added) %></p>
+  <% if (showDetails) { %> 
+    <a href=<%= `/message/${message.id}`%>>open</a>
+  <% } %> 
+</div>

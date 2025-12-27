@@ -1,0 +1,5 @@
+<!-- user, text and date -->
+<% messages.map( message => {%> 
+  <%- include('messages/message', {message, dateFormatter, showDetails: true}) %>
+<% }); %> 
+<a href="/new">send new message</a>
