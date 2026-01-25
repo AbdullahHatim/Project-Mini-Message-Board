@@ -1,3 +1,4 @@
+const { validationResult } = require('express-validator')
 const { dateFormatter } = require('../functions/dateFormatter')
 const model = require('../models/messages.model')
 
@@ -8,12 +9,20 @@ async function getAllMessages (req, res) {
 }
 
 async function showMessageForm (req, res) {
-  res.render('form')
+  res.render('form', { errors: [], formData: {} })
 }
 
 async function createMessage (req, res) {
+  const errors = validationResult(req)
+  if (!errors.isEmpty()) {
+    return res.status(400).render('form', {
+      errors: errors.array(),
+      formData: req.body
+    })
+  }
+
   const { name, message } = req.body
-  model.createMessage({ name, message })
+  await model.createMessage({ name, message })
   res.redirect('/')
 }
 

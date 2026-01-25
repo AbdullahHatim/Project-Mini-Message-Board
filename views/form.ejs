@@ -1,6 +1,15 @@
 <h3>Send New Message</h3>
+
+<% if (errors && errors.length > 0) { %>
+  <ul style="color: red;">
+    <% errors.forEach(error => { %>
+      <li><%= error.msg %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
 <form method='POST' action="/new">
-  <input type="text" name="name" placeholder="name">
-  <input type="text" name="message" placeholder="message">
+  <input type="text" name="name" placeholder="name" value="<%= formData.name || '' %>">
+  <input type="text" name="message" placeholder="message" value="<%= formData.message || '' %>">
   <button type="submit">send</button>
 </form>

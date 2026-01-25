@@ -1,30 +1,17 @@
-const messages = [
-  {
-    id: 0,
-    text: 'Hi there!',
-    user: 'Amando',
-    added: new Date()
-  },
-  {
-    id: 1,
-    text: 'Hello World!',
-    user: 'Charles',
-    added: new Date()
-  }
-]
+const pool = require('../db/pool');
 
-async function getMessageById (messageId) {
-  const message = messages.find(message => message.id === messageId)
-  return message
+async function getAllMessages() {
+  const { rows } = await pool.query('SELECT id, username AS "user", text, added FROM messages');
+  return rows;
 }
 
-async function getAllMessages (messageId) {
-  return messages
+async function getMessageById(id) {
+  const { rows } = await pool.query('SELECT id, username AS "user", text, added FROM messages WHERE id = $1', [id]);
+  return rows[0];
 }
 
-async function createMessage ({ name, message }) {
-  const previousId = messages[messages.length - 1].id
-  messages.push({ id: previousId + 1, text: message, user: name, added: new Date() })
+async function createMessage({ name, message }) {
+  await pool.query('INSERT INTO messages (username, text) VALUES ($1, $2)', [name, message]);
 }
 
-module.exports = { getMessageById, getAllMessages, createMessage }
+module.exports = { getAllMessages, getMessageById, createMessage };
